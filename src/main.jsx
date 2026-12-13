@@ -15,25 +15,37 @@ const slides = [
     kind: "learning",
   },
   {
-    eyebrow: "02 · THE CLIENT BRIEF",
+    eyebrow: "02 · NINE COURSES · ONE ROLE",
+    title: "Each course adds one layer.",
+    body: "Understand the foundations, choose services, build applications, operate them, and review the result like a consultant.",
+    kind: "course-map",
+  },
+  {
+    eyebrow: "03 · THE CLIENT BRIEF",
     title: "A scholarship portal has one very loud hour.",
     body: "On deadline day, traffic surges. Applications must stay available, documents must stay private, and idle infrastructure should not become an unnecessary cost.",
     kind: "brief",
   },
   {
-    eyebrow: "03 · THE TRANSLATION",
+    eyebrow: "04 · THE TRANSLATION",
     title: "Business pressure becomes architecture.",
     body: "Each AWS service answers a specific requirement. The design is small, deliberate, and ready to stretch.",
     kind: "architecture",
   },
   {
-    eyebrow: "04 · THE OPERATION",
+    eyebrow: "05 · THE OPERATION",
     title: "A launch is not the finish line.",
     body: "The system must be deployed, monitored, secured, tested, and improved after the first user arrives.",
     kind: "operation",
   },
   {
-    eyebrow: "05 · FINAL TAKEAWAY",
+    eyebrow: "06 · MEASURE THE DESIGN",
+    title: "Reliable means measurable.",
+    body: "Availability, security, performance, and cost are not slogans. They are questions the design must answer.",
+    kind: "metrics",
+  },
+  {
+    eyebrow: "07 · FINAL TAKEAWAY",
     title: "Cloud consulting is translation.",
     body: "Business pressure → technical requirement → defensible architecture.",
     kind: "close",
@@ -60,9 +72,11 @@ function Architecture() {
 function SlideVisual({ kind }) {
   if (kind === "hero") return <div className="hero-orbit"><i /><i /><i /><b>business<br />need</b><strong>cloud<br />design</strong></div>;
   if (kind === "learning") return <div className="learning-stack"><span>FOUNDATIONS</span><span>AWS SERVICES</span><span>BUILD + OPERATE</span><span>CONSULT</span></div>;
+  if (kind === "course-map") return <div className="course-map">{["UNDERSTAND", "CHOOSE", "BUILD", "OPERATE", "ADVISE", "REVIEW"].map((item, index) => <span key={item}><b>{String(index + 1).padStart(2, "0")}</b>{item}</span>)}</div>;
   if (kind === "brief") return <div className="brief-visual"><div className="pulse-ring" /><strong>10×</strong><span>traffic surge</span><small>one deadline hour</small></div>;
   if (kind === "architecture") return <Architecture />;
   if (kind === "operation") return <div className="operation-line"><span>CODE</span><i>→</i><span>DEPLOY</span><i>→</i><span>OBSERVE</span><i>→</i><span>IMPROVE</span></div>;
+  if (kind === "metrics") return <div className="metrics"><div><span>AVAILABILITY</span><i style={{width: "92%"}} /></div><div><span>SECURITY</span><i style={{width: "86%"}} /></div><div><span>PERFORMANCE</span><i style={{width: "78%"}} /></div><div><span>COST CONTROL</span><i style={{width: "70%"}} /></div></div>;
   return <div className="principles"><span>SECURE</span><span>SCALABLE</span><span>OBSERVABLE</span><span>COST-AWARE</span></div>;
 }
 
@@ -88,8 +102,8 @@ function App() {
             <h1>{slide.title}</h1>
             <p className="body-copy">{slide.body}</p>
             {active === 0 && <button className="primary" onClick={() => setPresenting(true)}>Start presentation <span>→</span></button>}
-            {active === 2 && <div className="quote">“Keep applications available, protect documents, and avoid paying for idle servers.”</div>}
-            {active === 5 && <div className="closing-line">The best cloud answer is not the biggest architecture.</div>}
+            {active === 3 && <div className="quote">“Keep applications available, protect documents, and avoid paying for idle servers.”</div>}
+            {active === 7 && <div className="closing-line">The best cloud answer is not the biggest architecture.</div>}
           </div>
           <div className={`slide-visual ${slide.kind}`}><SlideVisual kind={slide.kind} /></div>
         </div>
