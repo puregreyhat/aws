@@ -11,6 +11,8 @@ button { font: inherit; }
 .brand small { display: block; color: #a27c88; font: 8px "DM Mono"; letter-spacing: .1em; text-transform: uppercase; margin-top: 3px; }
 .top-actions { color: #ba93a0; font: 9px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; }
 .live-dot { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: #d98da3; box-shadow: 0 0 0 4px #5a1d32; margin-right: 7px; }
+.fullscreen-button { margin-left: 16px; padding: 7px 10px; border: 1px solid #8e5068; border-radius: 4px; background: #1d0d14; color: #e7cbd3; font: 9px "DM Mono"; letter-spacing: .08em; cursor: pointer; }
+.fullscreen-button:hover { background: #df91a6; color: #1b0b12; }
 .deck-shell { width: min(1320px, calc(100% - 72px)); flex: 1; min-height: 0; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
 .deck-meta, .deck-hint { display: flex; justify-content: space-between; color: #a17d88; font: 9px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; }
 .deck-meta { margin: 13px 0 10px; }

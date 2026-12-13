@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./styles.css";
 
 const slides = [
@@ -91,15 +91,43 @@ function SlideVisual({ kind }) {
 function App() {
   const [active, setActive] = useState(0);
   const [presenting, setPresenting] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const slide = slides[active];
   const go = (direction) => setActive((current) => Math.max(0, Math.min(slides.length - 1, current + direction)));
+  const isFullscreen = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  const enterFullscreen = async () => {
+    const root = document.documentElement;
+    if (root.requestFullscreen) await root.requestFullscreen();
+    else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+  };
+  const leaveFullscreen = async () => {
+    if (document.exitFullscreen) await document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  };
+  const toggleFullscreen = async () => {
+    try {
+      if (isFullscreen()) await leaveFullscreen();
+      else await enterFullscreen();
+    } catch {
+      setFullscreen(false);
+    }
+  };
+  useEffect(() => {
+    const syncFullscreen = () => setFullscreen(isFullscreen());
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    document.addEventListener("webkitfullscreenchange", syncFullscreen);
+    return () => {
+      document.removeEventListener("fullscreenchange", syncFullscreen);
+      document.removeEventListener("webkitfullscreenchange", syncFullscreen);
+    };
+  }, []);
 
   return (
     <main className={presenting ? "app presenting" : "app"}>
       <div className="grain" />
       <header className="topbar">
         <div className="brand"><b>aws</b><span>cloud technology consultant<small>professional certificate · presentation</small></span></div>
-        <div className="top-actions"><span className="live-dot" /> {presenting ? "PRESENTATION MODE" : "INTERACTIVE DECK"}</div>
+        <div className="top-actions"><span className="live-dot" /> {presenting ? "PRESENTATION MODE" : "INTERACTIVE DECK"} <button className="fullscreen-button" onClick={toggleFullscreen}>{fullscreen ? "EXIT FULLSCREEN" : "FULLSCREEN"}</button></div>
       </header>
 
       <section className="deck-shell">
@@ -110,7 +138,7 @@ function App() {
             <h1>{slide.title}</h1>
             <p className="body-copy">{slide.body}</p>
             <ul className="talking-points">{slide.points.map((point) => <li key={point}>{point}</li>)}</ul>
-            {active === 0 && <button className="primary" onClick={() => setPresenting(true)}>Start presentation <span>→</span></button>}
+            {active === 0 && <button className="primary" onClick={async () => { setPresenting(true); try { await enterFullscreen(); } catch { setFullscreen(false); } }}>Start presentation <span>→</span></button>}
             {active === 3 && <div className="quote">“Keep applications available, protect documents, and avoid paying for idle servers.”</div>}
             {active === 7 && <div className="closing-line">The best cloud answer is not the biggest architecture.</div>}
           </div>
