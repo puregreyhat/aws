@@ -6,48 +6,56 @@ const slides = [
     eyebrow: "AWS CLOUD TECHNOLOGY CONSULTANT · COURSERA",
     title: "When the deadline hits.",
     body: "Designing a cloud solution that stays calm when demand suddenly becomes loud.",
+    points: ["Use case: a university scholarship portal", "Deadline-day traffic rises sharply", "Goal: availability without permanent idle capacity"],
     kind: "hero",
   },
   {
     eyebrow: "01 · WHAT I LEARNED",
     title: "Cloud is a decision, not a destination.",
     body: "The certificate connected IT foundations, AWS services, development, automation, DevOps, data, and consultant thinking.",
+    points: ["Understand networks, servers, storage, and cloud basics", "Select services based on business requirements", "Operate, troubleshoot, automate, and communicate the design"],
     kind: "learning",
   },
   {
     eyebrow: "02 · NINE COURSES · ONE ROLE",
     title: "Each course adds one layer.",
     body: "Understand the foundations, choose services, build applications, operate them, and review the result like a consultant.",
+    points: ["Foundations create technical vocabulary", "Development and DevOps turn ideas into systems", "The capstone applies the Well-Architected mindset"],
     kind: "course-map",
   },
   {
     eyebrow: "03 · THE CLIENT BRIEF",
     title: "A scholarship portal has one very loud hour.",
     body: "On deadline day, traffic surges. Applications must stay available, documents must stay private, and idle infrastructure should not become an unnecessary cost.",
+    points: ["Applicants submit forms and supporting documents", "The portal must survive a 10× traffic spike", "The client needs security, reliability, and cost control"],
     kind: "brief",
   },
   {
     eyebrow: "04 · THE TRANSLATION",
     title: "Business pressure becomes architecture.",
     body: "Each AWS service answers a specific requirement. The design is small, deliberate, and ready to stretch.",
+    points: ["API Gateway receives requests", "Lambda runs application logic on demand", "DynamoDB stores records; S3 stores private documents", "IAM and CloudWatch protect and observe the system"],
     kind: "architecture",
   },
   {
     eyebrow: "05 · THE OPERATION",
     title: "A launch is not the finish line.",
     body: "The system must be deployed, monitored, secured, tested, and improved after the first user arrives.",
+    points: ["Python code is tested before deployment", "Automation makes infrastructure repeatable", "Logs, metrics, and alarms help the team recover quickly"],
     kind: "operation",
   },
   {
     eyebrow: "06 · MEASURE THE DESIGN",
     title: "Reliable means measurable.",
     body: "Availability, security, performance, and cost are not slogans. They are questions the design must answer.",
+    points: ["Can users submit during the traffic spike?", "Can only the right people access documents?", "Can the team see failures and control operating cost?"],
     kind: "metrics",
   },
   {
     eyebrow: "07 · FINAL TAKEAWAY",
     title: "Cloud consulting is translation.",
     body: "Business pressure → technical requirement → defensible architecture.",
+    points: ["A consultant translates business language into technical choices", "The best architecture is explainable and measurable", "Cloud decisions should serve the real requirement"],
     kind: "close",
   },
 ];
@@ -101,6 +109,7 @@ function App() {
             <p className="eyebrow">{slide.eyebrow}</p>
             <h1>{slide.title}</h1>
             <p className="body-copy">{slide.body}</p>
+            <ul className="talking-points">{slide.points.map((point) => <li key={point}>{point}</li>)}</ul>
             {active === 0 && <button className="primary" onClick={() => setPresenting(true)}>Start presentation <span>→</span></button>}
             {active === 3 && <div className="quote">“Keep applications available, protect documents, and avoid paying for idle servers.”</div>}
             {active === 7 && <div className="closing-line">The best cloud answer is not the biggest architecture.</div>}

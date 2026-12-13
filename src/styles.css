@@ -19,10 +19,13 @@ button { font: inherit; }
 .eyebrow { color: #dc91a5; font: 10px "DM Mono"; letter-spacing: .16em; line-height: 1.5; margin: 0 0 22px; }
 h1 { max-width: 640px; font-size: clamp(37px, 5.1vw, 76px); line-height: .96; letter-spacing: -.08em; margin: 0; }
 .body-copy { max-width: 490px; color: #c4abb3; font-size: clamp(12px, 1.25vw, 17px); line-height: 1.55; margin: 25px 0 0; }
+.talking-points { max-width: 510px; margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; color: #eadce0; font-size: clamp(10px, 1.05vw, 14px); line-height: 1.35; }
+.talking-points li { position: relative; padding-left: 21px; }
+.talking-points li:before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: #df91a6; box-shadow: 0 0 10px rgba(223,145,166,.45); }
 .primary { align-self: flex-start; margin-top: 31px; padding: 13px 19px; color: #1b0b12; background: #df91a6; border: 0; border-radius: 4px; font-weight: 800; cursor: pointer; transition: .2s ease; }
 .primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(223,145,166,.25); }
 .primary span { margin-left: 18px; font-size: 17px; }
-.quote { margin-top: 27px; padding: 15px 17px; border-left: 2px solid #df91a6; background: #28111b; color: #d9c1c8; font-size: 13px; line-height: 1.5; }
+.quote { margin-top: 23px; padding: 15px 17px; border-left: 2px solid #df91a6; background: #28111b; color: #d9c1c8; font-size: 13px; line-height: 1.5; }
 .closing-line { margin-top: 28px; color: #df91a6; font-size: 16px; font-weight: 700; }
 .slide-visual { min-width: 0; min-height: 0; display: grid; place-items: center; padding: clamp(25px, 4vw, 64px); background: radial-gradient(circle at 50% 48%, #501c31 0, #2b1020 37%, #160b11 78%); border-left: 1px solid #5d2940; }
 .hero-orbit { width: min(470px, 100%); aspect-ratio: 1.2; position: relative; border: 1px solid #8b4860; background: #371325; box-shadow: inset 0 0 65px rgba(223,145,166,.1); }
